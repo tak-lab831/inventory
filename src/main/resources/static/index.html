@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>簡易在庫管理システム</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>簡易在庫管理システム</h1>
+
+<!-- 商品登録 -->
+<section>
+
+    <h2>商品登録</h2>
+
+    <input
+        id="productCode"
+        type="text"
+        placeholder="商品コード">
+
+    <input
+        id="productName"
+        type="text"
+        placeholder="商品名">
+
+    <input
+        id="initialQuantity"
+        type="number"
+        placeholder="初期在庫">
+
+    <button onclick="createProduct()">
+        商品登録
+    </button>
+
+</section>
+
+
+<!-- 入庫 -->
+<section>
+
+    <h2>入庫</h2>
+
+    <input
+        id="stockInCode"
+        type="text"
+        placeholder="商品コード">
+
+    <input
+        id="stockInQuantity"
+        type="number"
+        placeholder="入庫数量">
+
+    <button onclick="stockIn()">
+        入庫
+    </button>
+
+</section>
+
+
+<!-- 出庫 -->
+<section>
+
+    <h2>出庫</h2>
+
+    <input
+        id="stockOutCode"
+        type="text"
+        placeholder="商品コード">
+
+    <input
+        id="stockOutQuantity"
+        type="number"
+        placeholder="出庫数量">
+
+    <button onclick="stockOut()">
+        出庫
+    </button>
+
+</section>
+
+
+<!-- 在庫一覧 -->
+<section>
+
+    <h2>在庫一覧</h2>
+
+    <button onclick="loadProducts()">
+        更新
+    </button>
+
+    <table>
+
+        <thead>
+
+        <tr>
+            <th>ID</th>
+            <th>商品コード</th>
+            <th>商品名</th>
+            <th>在庫数</th>
+            <th>操作</th>
+        </tr>
+
+        </thead>
+
+        <tbody id="productTable">
+
+        </tbody>
+
+    </table>
+
+</section>
+
+
+<!-- 履歴 -->
+<section>
+
+    <h2>入出庫履歴</h2>
+
+    <button onclick="loadTransactions()">
+        更新
+    </button>
+
+    <table>
+
+        <thead>
+
+        <tr>
+            <th>日時</th>
+            <th>商品コード</th>
+            <th>商品名</th>
+            <th>種別</th>
+            <th>数量</th>
+        </tr>
+
+        </thead>
+
+        <tbody id="transactionTable">
+
+        </tbody>
+
+    </table>
+
+</section>
+
+
+<script src="app.js"></script>
+
+</body>
+
+</html>
